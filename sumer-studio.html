@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumer Design Studio | سومر ديزاين ستوديو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;700;900&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9922A;
+    --gold-light: #F0C96B;
+    --navy: #0D1B3E;
+    --navy-mid: #162548;
+    --blue-gem: #1A3A8F;
+    --cream: #FAF5EC;
+    --rust: #8B3A1A;
+    --text: #2A1A05;
+    --glow: rgba(201,146,42,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── STARS BACKGROUND ─── */
+  .stars-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(26,58,143,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(201,146,42,0.12) 0%, transparent 50%),
+      var(--navy);
+  }
+  .stars-bg::before, .stars-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(240,201,107,0.8) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 60%, rgba(240,201,107,0.5) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 40% 30%, rgba(240,201,107,0.9) 0%, transparent 100%),
+      radial-gradient(1px 1px at 55% 80%, rgba(240,201,107,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 10%, rgba(240,201,107,0.7) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 85% 50%, rgba(240,201,107,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 75%, rgba(240,201,107,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 90%, rgba(240,201,107,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 45%, rgba(240,201,107,0.6) 0%, transparent 100%),
+      radial-gradient(1.5px 1.5px at 33% 5%, rgba(240,201,107,0.8) 0%, transparent 100%);
+  }
+
+  section, nav, footer { position: relative; z-index: 1; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2rem;
+    background: rgba(13,27,62,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,146,42,0.3);
+  }
+  .nav-logo {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--gold-light);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px var(--glow);
+  }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0.8;
+    transition: all 0.3s;
+    letter-spacing: 1px;
+  }
+  .nav-links a:hover { color: var(--gold-light); opacity: 1; text-shadow: 0 0 10px var(--glow); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,146,42,0.08) 0%, transparent 70%);
+  }
+
+  .hero-logo {
+    width: min(280px, 70vw);
+    margin-bottom: 2rem;
+    filter: drop-shadow(0 0 30px rgba(201,146,42,0.5));
+    animation: floatLogo 4s ease-in-out infinite;
+  }
+  @keyframes floatLogo {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.8rem, 6vw, 4rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 40px var(--glow), 0 0 80px rgba(201,146,42,0.2);
+    letter-spacing: 4px;
+    margin-bottom: 0.5rem;
+    animation: fadeSlideUp 1s ease forwards;
+  }
+  .hero-sub {
+    font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+    color: rgba(240,201,107,0.7);
+    letter-spacing: 3px;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    animation: fadeSlideUp 1s 0.2s ease both;
+  }
+  .hero-tagline {
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    max-width: 600px;
+    line-height: 1.8;
+    color: rgba(250,245,236,0.85);
+    animation: fadeSlideUp 1s 0.4s ease both;
+  }
+  .hero-tagline span { color: var(--gold-light); font-weight: 900; }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    padding: 1rem 2.5rem;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    color: var(--cream);
+    border: none;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+    animation: fadeSlideUp 1s 0.6s ease both;
+  }
+  .hero-cta:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--glow);
+  }
+
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0;
+    position: relative; z-index: 1;
+  }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .section-title h2 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 4vw, 2.5rem);
+    color: var(--gold-light);
+    text-shadow: 0 0 20px var(--glow);
+    margin-bottom: 0.5rem;
+  }
+  .section-title p {
+    color: rgba(240,201,107,0.6);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    font-weight: 300;
+  }
+  .title-line {
+    width: 80px; height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0.8rem auto;
+  }
+
+  /* ─── SERVICES ─── */
+  #services {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(201,146,42,0.2);
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(201,146,42,0.08), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .service-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(201,146,42,0.15);
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+    filter: drop-shadow(0 0 10px var(--glow));
+  }
+  .service-title {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+  }
+  .service-desc {
+    font-size: 0.85rem;
+    color: rgba(250,245,236,0.6);
+    line-height: 1.7;
+  }
+  .service-arrow {
+    margin-top: 1rem;
+    color: var(--gold);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    display: flex; align-items: center; gap: 0.5rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .service-card:hover .service-arrow { opacity: 1; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.active { display: flex; }
+
+  .modal-box {
+    background: linear-gradient(135deg, var(--navy-mid), var(--navy));
+    border: 1px solid rgba(201,146,42,0.4);
+    padding: 2.5rem;
+    max-width: 520px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 0 80px rgba(201,146,42,0.2);
+    animation: modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes modalIn {
+    from { transform: scale(0.7) translateY(30px); opacity: 0; }
+    to   { transform: scale(1) translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute; top: 1rem; left: 1rem;
+    background: rgba(201,146,42,0.2);
+    border: 1px solid rgba(201,146,42,0.4);
+    color: var(--gold-light);
+    width: 32px; height: 32px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .modal-close:hover { background: var(--gold); color: var(--navy); }
+  .modal-icon { font-size: 3rem; margin-bottom: 1rem; display: block; }
+  .modal-title {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+  }
+  .modal-content {
+    color: rgba(250,245,236,0.85);
+    line-height: 1.9;
+    font-size: 0.95rem;
+  }
+  .modal-highlight {
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+
+  /* ─── WHY US ─── */
+  #why {
+    padding: 6rem 2rem;
+    background: var(--navy);
+    text-align: center;
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .why-item {
+    padding: 1.5rem;
+    border-top: 2px solid rgba(201,146,42,0.3);
+    transition: all 0.3s;
+  }
+  .why-item:hover { border-color: var(--gold); }
+  .why-num {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: 0.5rem;
+  }
+  .why-label {
+    font-size: 0.9rem;
+    color: rgba(250,245,236,0.7);
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding: 6rem 2rem;
+    background: linear-gradient(180deg, var(--navy-mid), var(--navy));
+    text-align: center;
+  }
+  .contact-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  .contact-tagline {
+    font-size: 1.1rem;
+    color: rgba(250,245,236,0.7);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+  }
+  .contact-cards {
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center;
+  }
+  .contact-card {
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,146,42,0.25);
+    text-decoration: none;
+    color: var(--cream);
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+    flex: 1; min-width: 180px; justify-content: center;
+  }
+  .contact-card:hover {
+    border-color: var(--gold);
+    background: rgba(201,146,42,0.1);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  .contact-icon { font-size: 1.5rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid rgba(201,146,42,0.2);
+    color: rgba(240,201,107,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 600px) {
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.75rem; }
+    .services-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">SUMER ★</span>
+  <ul class="nav-links">
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#why">ليش احنه؟</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <img src="/mnt/user-data/uploads/1000068074.webp" alt="Sumer Design Studio" class="hero-logo">
+  <h1 class="hero-title">SUMER STUDIO</h1>
+  <p class="hero-sub">سومر ديزاين ستوديو</p>
+  <p class="hero-tagline">
+    منصتك الشاملة لكل ما تحتاجه رقمياً —<br>
+    من <span>التصميم</span> للبرمجة، من الفكرة لـ<span>المشروع الكامل</span>
+  </p>
+  <a href="#services" class="hero-cta">اكتشف خدماتنا ✦</a>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-title reveal">
+    <h2>خدماتنا</h2>
+    <div class="title-line"></div>
+    <p>اضغط على أي خدمة تعرف ليش احنه الأحسن</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal" onclick="openModal('design')">
+      <span class="service-icon">🎨</span>
+      <div class="service-title">تصميم إبداعي</div>
+      <div class="service-desc">هويات بصرية، لوغوات، بوسترات، وكل ما يخلي براندك يلمع من بين الكل.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+    <div class="service-card reveal" onclick="openModal('montage')">
+      <span class="service-icon">🎬</span>
+      <div class="service-title">مونتاج احترافي</div>
+      <div class="service-desc">ريلز، فيديوهات دعائية، موشن جرافيك — نحول أفكارك لمحتوى يشتغل بالنار.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+    <div class="service-card reveal" onclick="openModal('programming')">
+      <span class="service-icon">💻</span>
+      <div class="service-title">برمجة متقدمة</div>
+      <div class="service-desc">تطبيقات، أنظمة، APIs — نبني ما تتخيله بكود نظيف وأداء عالي.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+    <div class="service-card reveal" onclick="openModal('websites')">
+      <span class="service-icon">🌐</span>
+      <div class="service-title">مواقع إلكترونية</div>
+      <div class="service-desc">تصميم + نشر + دومين. موقع جاهز للعالم بضغطة واحدة، ما تشيل هم شيء.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+    <div class="service-card reveal" onclick="openModal('research')">
+      <span class="service-icon">📝</span>
+      <div class="service-title">بحوث وتقارير</div>
+      <div class="service-desc">بحوث أكاديمية، تقارير تقنية، ومحتوى مكتوب يعكس احترافيتك بأعلى مستوى.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+    <div class="service-card reveal" onclick="openModal('presentations')">
+      <span class="service-icon">📊</span>
+      <div class="service-title">عروض تقديمية</div>
+      <div class="service-desc">بوربوينت وكيند يخلي جمهورك ينبهر — مو بس سلايدات، تجربة بصرية كاملة.</div>
+      <div class="service-arrow">اعرف أكثر ←</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<section id="why">
+  <div class="section-title reveal">
+    <h2>ليش سومر؟</h2>
+    <div class="title-line"></div>
+    <p>أرقام تحچي عن نفسها</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-item reveal">
+      <div class="why-num">100%</div>
+      <div class="why-label">رضا الزبون ضمان</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">∞</div>
+      <div class="why-label">إبداع بلا حدود</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">24h</div>
+      <div class="why-label">دعم ومتابعة</div>
+    </div>
+    <div class="why-item reveal">
+      <div class="why-num">6+</div>
+      <div class="why-label">خدمات شاملة</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-title reveal">
+      <h2>تواصل وياي</h2>
+      <div class="title-line"></div>
+    </div>
+    <p class="contact-tagline reveal">
+      عندك مشروع بالبال؟ فكرة تريد تنفذها؟<br>
+      نقدم كافة الخدمات الإلكترونية ونبني أقوى المشاريع — <span style="color:var(--gold-light);font-weight:900;">تواصل هسة!</span>
+    </p>
+    <div class="contact-cards reveal">
+      <a class="contact-card" href="https://instagram.com/np6.o" target="_blank">
+        <span class="contact-icon">📸</span>
+        <span>انستكرام<br><small style="opacity:0.6">@np6.o</small></span>
+      </a>
+      <a class="contact-card" href="https://t.me/np6_o" target="_blank">
+        <span class="contact-icon">✈️</span>
+        <span>تلكرام<br><small style="opacity:0.6">@np6_o</small></span>
+      </a>
+      <a class="contact-card" href="https://wa.me/9647810822068" target="_blank">
+        <span class="contact-icon">📱</span>
+        <span>واتساب<br><small style="opacity:0.6">07810822068</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>✦ SUMER DESIGN STUDIO ✦ سومر ديزاين ستوديو ✦</p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;">نقدم كافة الخدمات الإلكترونية ونبني أقوى المشاريع</p>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <span class="modal-icon" id="m-icon"></span>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-content" id="m-content"></div>
+  </div>
+</div>
+
+<script>
+const services = {
+  design: {
+    icon: '🎨',
+    title: 'التصميم — ليش احنه الأحسن؟',
+    content: `وياهم تصميم؟ لا يا عزيزي، <span class="modal-highlight">احنه نحچي هوية!</span><br><br>
+    كل تصميم نسويه ما يطلع بنفس الشكل — كل واحد فريد كالبصمة. نفهم شنو تريد توصله للناس، وبعدين نترجمه بصرياً بطريقة تخلي الناس يوقفون ويحدقون.<br><br>
+    <span class="modal-highlight">لوغو، بوستر، هوية بصرية كاملة</span> — كل شيء بأعلى جودة وبأسرع وقت. الزبون عندنا ما ينطي يخيب.`
+  },
+  montage: {
+    icon: '🎬',
+    title: 'المونتاج — ليش احنه الأحسن؟',
+    content: `المونتاج مو بس قطع فيديو — <span class="modal-highlight">احنه نحچي قصص تبچي!</span><br><br>
+    ريلز يوصل مليون، إعلان يخلي الناس يشترون، موشن جرافيك يفسر الفكرة بثواني — هذا اللي نعرف نسويه.<br><br>
+    عندنا خبرة بالمحتوى العراقي والعربي، ونعرف شنو يشتغل على السوشيال ميديا بالضبط. <span class="modal-highlight">المحتوى الحين هو الملك</span> — ولازم يكون بأعلى مستوى.`
+  },
+  programming: {
+    icon: '💻',
+    title: 'البرمجة — ليش احنه الأحسن؟',
+    content: `البرمجة عندنا مو "كوبي باست" — <span class="modal-highlight">احنه نبني من الصفر!</span><br><br>
+    سواء تريد نظام إدارة، تطبيق موبايل، API، أو أتمتة لمشروعك — نشتغل بأحدث التقنيات وأنظف الكود.<br><br>
+    مشروعك يكون سريع، آمن، وقابل للتطوير. <span class="modal-highlight">مو بس تشتغل — تشتغل صح وتدوم!</span>`
+  },
+  websites: {
+    icon: '🌐',
+    title: 'المواقع الإلكترونية — ليش احنه الأحسن؟',
+    content: `موقع عندنا = <span class="modal-highlight">تصميم + برمجة + نشر + دومين</span> — بپاكج واحد ما تشيل هم شيء.<br><br>
+    نصمم موقعك بشكل يليق ببراندك، نبرمجه بأحدث التقنيات، ننشره على أقوى السيرفرات، ونربطه بدومين اسمك.<br><br>
+    ما تحتاج تتعامل مع أكثر من جهة — <span class="modal-highlight">احنه نكملها كلها ليك!</span> وبعد التسليم، دعم كامل.`
+  },
+  research: {
+    icon: '📝',
+    title: 'البحوث والتقارير — ليش احنه الأحسن؟',
+    content: `البحث مو بس كلام — <span class="modal-highlight">لازم يكون موثوق، منظم، ومقنع!</span><br><br>
+    نكتب بحوث أكاديمية، تقارير تقنية، ومحتوى متخصص بمصادر حقيقية وأسلوب احترافي.<br><br>
+    سواء للجامعة، للشركة، أو لمشروعك — <span class="modal-highlight">نسلمك ورقة تفتخر فيها</span> قبل الموعد وبجودة ما تلاكيها غير عندنا.`
+  },
+  presentations: {
+    icon: '📊',
+    title: 'العروض التقديمية — ليش احنه الأحسن؟',
+    content: `العرض التقديمي مو سلايدات بس — <span class="modal-highlight">احنه نبني تجربة تأثير!</span><br><br>
+    نصمم عروض تخلي جمهورك يبقى مركز من أول سلايد للأخير. انيميشن ذكي، تصميم يخدم المعلومة، ومحتوى مرتب يوصل الرسالة.<br><br>
+    للشركات، الجامعات، والمؤتمرات — <span class="modal-highlight">عرضك يكون الأقوى بالغرفة.</span>`
+  }
+};
+
+function openModal(key) {
+  const s = services[key];
+  document.getElementById('m-icon').textContent = s.icon;
+  document.getElementById('m-title').textContent = s.title;
+  document.getElementById('m-content').innerHTML = s.content;
+  document.getElementById('modal').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
